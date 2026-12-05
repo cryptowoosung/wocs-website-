@@ -1422,7 +1422,7 @@ function WOCSHomepage() {
                 { icon: "🔧", title: currentLang === "ko" ? "특허 기술" : "Patented Tech", desc: currentLang === "ko" ? "무용접 다방향 유니버설 조인트" : "Weldless Multi-Directional Universal Joint" },
                 { icon: "⏱", title: currentLang === "ko" ? "3일 시공" : "3-Day Build", desc: currentLang === "ko" ? "볼트 조립식으로 빠른 시공" : "Fast bolt-assembly construction" },
                 { icon: "🏕", title: currentLang === "ko" ? "화순 쇼룸" : "Hwasun Showroom", desc: currentLang === "ko" ? "전남 화순에서 직접 체험" : "Experience in person in Hwasun" },
-                { icon: "📞", title: currentLang === "ko" ? "무료 상담" : "Free Consultation", desc: '<a href="tel:01043370582" style="color:inherit;text-decoration:none">010-4337-0582</a>' },
+                { icon: "📞", title: currentLang === "ko" ? "무료 상담" : "Free Consultation", desc: <a href="tel:01043370582" style={{color:'inherit',textDecoration:'none'}}>010-4337-0582</a> },
               ].map((item, i) => (
                 <div key={i} style={{
                   display: "flex", gap: 16, alignItems: "center",
