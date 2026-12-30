@@ -26,6 +26,7 @@ from datetime import datetime, timezone, timedelta
 from rembg import new_session, remove
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
+from emoticon_common import plan_with_unique_name, result_title
 from llm_json import parse_llm_json
 
 # === 환경 변수 ===
@@ -41,7 +42,7 @@ CLOUDINARY_API_SECRET = os.environ['CLOUDINARY_API_SECRET']
 KST = timezone(timedelta(hours=9))
 TODAY = datetime.now(KST).strftime('%Y-%m-%d')
 
-IMAGE_MODEL = "gpt-image-1.5"
+IMAGE_MODEL = "gpt-image-2.5-flare"  # gpt-image-1.5 는 2026-12-01 서비스 종료
 IMAGE_QUALITY = "low"
 IMAGE_SIZE = "1024x1024"
 CLAUDE_MODEL = "claude-haiku-4-5-20251001"
@@ -923,7 +924,7 @@ def send_telegram_scribble(data: dict, success_count: int, fail_count: int,
         )
 
     is_dryrun = _is_dryrun()
-    title = "🎨 [낙서풍][DRY-RUN] 1컷 검증" if is_dryrun else "🎨 [낙서풍] 이모티콘 생성 완료!"
+    title = "🎨 [낙서풍][DRY-RUN] 1컷 검증" if is_dryrun else f"🎨 [낙서풍] {result_title(success_count, fail_count)}"
 
     message = (
         f"{title}\n"
@@ -971,17 +972,10 @@ def main():
     print(f"[Step 1] 낙서풍 이전 캐릭터 {len(prev)}개 로드")
 
     # Step 2: 캐릭터 plan
-    data = plan_character_scribble(prev)
+    data = plan_with_unique_name(plan_character_scribble, prev)
     print(f"[Step 2] 낙서풍 캐릭터 기획 완료: {data['character_name']} / {data.get('theme', '-')}")
 
-    # Step 3: 프롬프트 24개 + Cloudinary 폴더
-    prompts, folder_name = generate_prompts_scribble(data)
-
-    # Step 4-5: 이미지 생성 + Cloudinary 업로드 (1컷 게이트 포함)
-    print(f"\n[Step 4-5] 24개 이미지 생성 시작 (folder: {folder_name})...")
-    success_count, fail_count, hole_results = generate_and_upload_scribble(prompts, folder_name)
-
-    # Step 6: 누적 파일 업데이트 (dry-run에서도 캐릭터명만 기록)
+    # Step 2-1: 이름 기록 — 이미지 생성 전에 남겨야 실패한 날의 이름도 다음에 피한다
     prev.append({
         'date': TODAY,
         'name': data['character_name'],
@@ -996,6 +990,13 @@ def main():
         print(f"[Step 6] {PREV_CHARACTERS_FILE} 업데이트 완료 (총 {len(prev)}개)")
     except Exception as e:
         print(f"[Step 6] {PREV_CHARACTERS_FILE} 쓰기 실패: {e}")
+
+    # Step 3: 프롬프트 24개 + Cloudinary 폴더
+    prompts, folder_name = generate_prompts_scribble(data)
+
+    # Step 4-5: 이미지 생성 + Cloudinary 업로드 (1컷 게이트 포함)
+    print(f"\n[Step 4-5] 24개 이미지 생성 시작 (folder: {folder_name})...")
+    success_count, fail_count, hole_results = generate_and_upload_scribble(prompts, folder_name)
 
     # Step 7: 텔레그램 알림 (낙서풍 prefix)
     send_telegram_scribble(data, success_count, fail_count, folder_name, hole_results)

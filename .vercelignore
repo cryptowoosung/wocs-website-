@@ -18,6 +18,7 @@ __pycache__/
 *.pyc
 *.backup_*
 /*.md
+/prev_characters_scribble.json
 /used_topics.json
 /linkedin_post.json
 /seo_backup.json

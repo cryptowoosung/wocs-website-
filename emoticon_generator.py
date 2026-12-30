@@ -19,6 +19,7 @@ from google.auth.transport.requests import Request
 from rembg import new_session, remove
 from PIL import ImageFilter
 
+from emoticon_common import result_title
 from llm_json import parse_llm_json
 from io import BytesIO
 
@@ -44,7 +45,7 @@ SHEET_NAME = "이모티콘_캐릭터_로그"
 DRIVE_PARENT_FOLDER = os.environ.get("DRIVE_PARENT_FOLDER_ID", "")  # WOCS_emoticons 폴더 ID
 
 # 모델 설정
-IMAGE_MODEL = "gpt-image-1.5"
+IMAGE_MODEL = "gpt-image-2.5-flare"  # gpt-image-1.5 는 2026-12-01 서비스 종료
 IMAGE_QUALITY = "low"  # 메모리 절약 (GitHub Actions는 7GB라 medium도 가능하지만 비용 절약)
 IMAGE_SIZE = "1024x1024"
 CLAUDE_MODEL = "claude-haiku-4-5-20251001"
@@ -667,7 +668,7 @@ def send_telegram(data, success_count, fail_count, folder_name, hole_results=Non
         )
 
     is_dryrun = os.environ.get('RUN_ONLY_FIRST', '0') == '1'
-    title = "🧪 [DRY-RUN] 이모티콘 1컷 검증" if is_dryrun else "🐾 이모티콘 생성 완료!"
+    title = "🧪 [DRY-RUN] 이모티콘 1컷 검증" if is_dryrun else f"🐾 {result_title(success_count, fail_count)}"
 
     message = (
         f"{title}\n"

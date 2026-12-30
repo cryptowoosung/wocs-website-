@@ -12,6 +12,9 @@ on:
     # 일요일은 양 트랙 모두 휴식
     - cron: '0 17 * * 2,4,6'
 
+permissions:
+  contents: write  # 캐릭터 이름 이력(prev_characters_scribble.json) 커밋용
+
 jobs:
   generate-scribble-emoticons:
     runs-on: ubuntu-latest
@@ -68,3 +71,18 @@ jobs:
           RUN_ONLY_FIRST: ${{ github.event.inputs.run_only_first == 'true' && '1' || '0' }}
         run: |
           python emoticon_scribble_generator.py
+
+      # 러너는 매번 새로 만들어지므로 이력 파일을 레포에 남겨야 이름 중복을 막을 수 있다
+      - name: Save character name history
+        if: always()
+        run: |
+          git config user.name "WOCS Emoticon Bot"
+          git config user.email "actions@wocs.kr"
+          git add prev_characters_scribble.json
+          git diff --staged --quiet && exit 0
+          git commit -m "auto: 낙서풍 캐릭터 이름 기록"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
