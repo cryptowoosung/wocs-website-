@@ -232,5 +232,11 @@
     "name": "쪼깔이",
     "theme": "일상 감정 표현",
     "dryrun": false
+  },
+  {
+    "date": "2026-12-30",
+    "name": "뭉숭이",
+    "theme": "일상 감정 밈",
+    "dryrun": false
   }
 ]
