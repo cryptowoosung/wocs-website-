@@ -238,5 +238,11 @@
     "name": "뭉숭이",
     "theme": "일상 감정 밈",
     "dryrun": false
+  },
+  {
+    "date": "2027-01-01",
+    "name": "쀍쀍이",
+    "theme": "일상 공감 밈",
+    "dryrun": false
   }
 ]
