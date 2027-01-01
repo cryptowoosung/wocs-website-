@@ -812,7 +812,19 @@
   </url>
   <url>
     <loc>https://wocs.kr/content/auto_post_2026-12-28.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29T06:52:13Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wocs.kr/content/auto_post_2026-12-30.html</loc>
+    <lastmod>2026-12-31T05:56:52Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wocs.kr/content/auto_post_2026-12-31.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1118,7 +1130,7 @@
   </url>
   <url>
     <loc>https://wocs.kr/resources/blog.html</loc>
-    <lastmod>2026-12-25T05:38:16Z</lastmod>
+    <lastmod>2026-12-29T06:52:13Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
